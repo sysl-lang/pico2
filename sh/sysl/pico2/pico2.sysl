@@ -717,7 +717,6 @@ impl Reader for ConsoleIn
                 into[0] = b
                 into[0..<1]
     end read
-end ConsoleIn
 
 // The same port, written to.
 //
@@ -732,7 +731,6 @@ impl Fallible for ConsoleOut
 impl Writer for ConsoleOut
     write(*self, bytes: []const u8)
         for b in bytes do write_byte(b)
-end ConsoleOut
 
 console_in() -> ConsoleIn = ConsoleIn()
 
