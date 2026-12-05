@@ -30,7 +30,7 @@ That is a whole program. There is no C in it, and no C in the project that build
 
 ```hocon
 dependencies {
-  pico2 { git = "github.com/sysl-lang/pico2", version = "0.0.10" }
+  pico2 { git = "github.com/sysl-lang/pico2", version = "0.0.12" }
 }
 ```
 
