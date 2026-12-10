@@ -12,11 +12,11 @@ import sysl.time.DurationUnits
 @export("main")
 run() -> int =
     if !init()
-        print("the wireless chip did not start")
+        println("the wireless chip did not start")
         return 1
 
     wait_for_terminal()
-    print("hello from sysl, on an RP2350")
+    println("hello from sysl, on an RP2350")
 
     loop
         led(true)
@@ -30,7 +30,7 @@ That is a whole program. There is no C in it, and no C in the project that build
 
 ```hocon
 dependencies {
-  pico2 { git = "github.com/sysl-lang/pico2", version = "0.0.12" }
+  pico2 { git = "github.com/sysl-lang/pico2", version = "0.0.13" }
 }
 ```
 
@@ -44,14 +44,14 @@ https:
 join("network", "password", Wpa2, 20.s) match
     Ok(_) ->
         ip() match
-            Some(a) -> print(s"the board is $a")
+            Some(a) -> println(s"the board is $a")
             None -> ()
 
         fetch("https://api.ipify.org", 20.s) match
-            Ok(r) -> print(s"the world sees ${r.body}")
-            Err(e) -> print(s"could not fetch — $e")
+            Ok(r) -> println(s"the world sees ${r.body}")
+            Err(e) -> println(s"could not fetch — $e")
 
-    Err(e) -> print(s"could not join — $e")
+    Err(e) -> println(s"could not join — $e")
 ```
 
 **The https half needs the CMake project to have linked mbedtls**, which is the one place this
@@ -163,7 +163,7 @@ var output = console_out()
 var ed = editor(&input, &output)
 
 for line in ed
-    print("you typed", line)
+    println("you typed", line)
 ```
 
 **Three things came back that could not be had here**, and each was a real defect rather than a

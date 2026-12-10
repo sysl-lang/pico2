@@ -674,8 +674,9 @@ write_byte(b: u8) = lib.putchar(int(b))
 // serial port wants the second, because a byte pulled out of a half-typed line is not a character
 // yet.
 //
-// The encoding is `sysl.printc`'s, which ends at the same `putchar` this module declares.
-write_char(c: char) = printc(c)
+// The encoding is `char`'s own `Display`, written into `stdout()` with no padding. That is the
+// library's newline-free, allocation-free route, and it ends at the same `putchar` this module declares.
+write_char(c: char) = c.display(stdout(), FormatSpec(0, -1, false))
 
 // ## The port as a `Reader` and a `Writer`
 //
